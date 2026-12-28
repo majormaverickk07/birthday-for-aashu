@@ -233,14 +233,14 @@
         window.LavenderAudio.playOpenChime();
         window.FlowerShower.burstShower(28);
         if (giftNote) {
-          giftNote.textContent = 'Inside: Ferrero Rocher sweetness, endless patience for your questions & lots of smiles! 💗';
+          giftNote.textContent = 'Surprise!! Flowers, pretty jhumkas & a cute digicam — all yours! 🌸✨📷';
         }
         if (giftBtn) giftBtn.textContent = 'Wrap It Back 🎀';
       } else {
         if (giftNote) {
           giftNote.textContent = 'Tied with a ribbon & two Ferrero Rocher tucked beside it.';
         }
-        if (giftBtn) giftBtn.textContent = 'Tap to Unwrap 🎀';
+        if (giftBtn) giftBtn.textContent = 'Open the Gift 🎀';
       }
     };
     if (giftBtn) giftBtn.addEventListener('click', toggleGift);
