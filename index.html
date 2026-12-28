@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>For Ashu — 7:41 AM · From Ghost</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,600&family=Homemade+Apple&family=Patrick+Hand&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Subtle handmade paper grain & floating botanical backdrop -->
+  <div class="paper-texture" aria-hidden="true"></div>
+  <div class="ambient-glow" aria-hidden="true"></div>
+
+  <!-- Lilies & Tulips particle shower canvas -->
+  <canvas id="flowerCanvas" aria-hidden="true"></canvas>
+
+  <!-- Floating top bar (minimal, handmade) -->
+  <header class="top-bar" role="banner">
+    <div class="page-pill" id="pageIndicator" aria-live="polite">Page 1 of 10</div>
+    <button type="button" class="music-pill" id="musicToggle" aria-pressed="false" aria-label="Toggle background music">
+      <span class="music-dot"></span>
+      <span class="music-icon">♪</span>
+      <span class="music-label">Play Music</span>
+    </button>
+  </header>
+
+  <!-- Main 10-page scrapbook deck -->
+  <main class="book-stage" id="bookStage">
+
+    <!-- ==================== PAGE 1: COVER / 7:41 AM MAIL LETTER ==================== -->
+    <section class="page is-active" data-page="1" aria-label="Page 1: A letter for Ashu">
+      <div class="page-inner cover-layout">
+        <!-- Front page top header -->
+        <div class="birth-stamp" aria-label="its 7:41am, HAPPY BIRTHDAY AASHU">
+          <span class="stamp-ring">
+            <span class="stamp-time">its 7:41am, HAPPY BIRTHDAY AASHU</span>
+          </span>
+        </div>
+
+        <!-- Interactive Mail Letter Envelope -->
+        <div class="envelope-zone">
+          <div class="envelope" id="mailEnvelope">
+            <div class="env-back"></div>
+            <div class="env-paper">
+              <p class="env-paper-text">Happy Birthday,<br />Ashu 💜</p>
+              <span class="env-paper-sub">lilies &amp; tulips inside…</span>
+            </div>
+            <div class="env-front"></div>
+            <div class="env-flap"></div>
+            <div class="wax-seal" id="waxSeal" aria-hidden="true">
+              <span>A</span>
+            </div>
+            <div class="env-address">
+              <span class="to-label">To:</span> <strong>Ashu</strong><br />
+              <span class="from-label">From:</span> <span>Ghost 👻</span>
+            </div>
+            <div class="env-postmark" aria-hidden="true">7:41<br />AM</div>
+          </div>
+
+          <!-- 3-Second Countdown Overlay inside cover -->
+          <div class="countdown-overlay" id="countdownOverlay" hidden aria-live="assertive">
+            <div class="countdown-ring">
+              <span class="countdown-num" id="countdownNum">3</span>
+            </div>
+            <p class="countdown-text">opening your letter, ashu…</p>
+          </div>
+        </div>
+
+        <!-- Cute Teddy Bears on Cover (switches to BONK when Leave is tapped!) -->
+        <div class="teddy-slot" id="teddyCoverSlot" data-mood="cover"></div>
+        <div class="teddy-speech" id="leaveSpeech" hidden></div>
+
+        <!-- Bottom Open / Leave buttons -->
+        <div class="cover-actions" id="coverActions">
+          <button type="button" class="btn-hand btn-primary" id="btnOpenLetter">
+            Open Letter 💌
+          </button>
+          <button type="button" class="btn-hand btn-secondary" id="btnLeaveLetter">
+            Leave
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 2: HAPPY BIRTHDAY ASHU ==================== -->
+    <section class="page" data-page="2" aria-label="Page 2: Happy Birthday Ashu">
+      <div class="page-inner">
+        <div class="scrap-card tilted-left">
+          <span class="washi washi-top-left"></span>
+          <span class="washi washi-top-right"></span>
+          <div class="card-doodle-corner">✿</div>
+
+          <p class="eyebrow">chapter one · happy birthday</p>
+          <h1 class="hand-title">Happy Birthday, Ashu</h1>
+
+          <div class="notebook-body">
+            <p>
+              Okay… first of all, pause for two seconds and smile. Yes, right now.
+            </p>
+            <p>
+              We’re still in our talking stage — I know I’m not your boyfriend or anything —
+              so I didn’t want to make this dramatic or awkward. I just genuinely wanted to
+              make something with my own hands that feels soft, lavender, and a tiny bit
+              like a warm hug on your birthday.
+            </p>
+            <p>
+              And because I don’t really have your photos yet, I filled these pages with
+              the little things about you that somehow stayed in my head anyway.
+            </p>
+          </div>
+
+          <div class="mini-note-tag">psst… keep turning the pages gently ♡</div>
+        </div>
+
+        <div class="teddy-slot" data-mood="celebrate"></div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 3: NAKHRE, DEKHENGE & ENDLESS QUESTIONS ==================== -->
+    <section class="page" data-page="3" aria-label="Page 3: Little things I admire">
+      <div class="page-inner">
+        <p class="eyebrow">things I don’t have photos of… yet</p>
+        <h2 class="hand-title-sm">Just a few things I really like about you</h2>
+
+        <div class="notes-grid">
+          <article class="sticky-note sticky-lilac rot-n2">
+            <span class="pin"></span>
+            <h3>Your Cute Nakhre</h3>
+            <p>
+              The tiny attitude, the playful stubbornness, pretending not to care —
+              somehow your nakhre always make me smile at my screen like an idiot.
+            </p>
+          </article>
+
+          <article class="sticky-note sticky-blush rot-p2">
+            <span class="pin"></span>
+            <h3>Your Famous “Dekhenge”</h3>
+            <p>
+              Every single time I ask for a picture of you or a voice note…
+              you already know what you say.
+            </p>
+            <button type="button" class="btn-mini" id="btnAskPic">
+              Ask for a pic / voice note
+            </button>
+            <div class="dekhenge-reply" id="dekhengeReply" hidden>
+              “Dekhenge 😌”
+            </div>
+          </article>
+
+          <article class="sticky-note sticky-cream rot-n1 wide-note">
+            <span class="pin"></span>
+            <h3>Your Endless Questions</h3>
+            <p>
+              I honestly love how curious you are. Ask me ten questions, fifty questions,
+              or a hundred random ones at 2 AM or 7:41 AM —
+              <strong>I’m always ready to answer every single one of them.</strong>
+            </p>
+          </article>
+        </div>
+
+        <div class="teddy-slot" data-mood="nakhre"></div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 4: HER MEHNDI (UPLOADED PHOTO) ==================== -->
+    <section class="page" data-page="4" aria-label="Page 4: Your Mehndi">
+      <div class="page-inner">
+        <p class="eyebrow">my favorite little glimpse of you</p>
+        <h2 class="hand-title-sm">Your Mehndi</h2>
+
+        <div class="polaroid-frame">
+          <span class="washi washi-center"></span>
+          <div class="polaroid-photo-wrap">
+            <!-- Her uploaded mehndi photo -->
+            <img
+              src="assets/mehndi.jpg"
+              alt="Ashu's beautiful maroon mehndi with pink lily flowers"
+              class="polaroid-img"
+            />
+            <span class="pressed-sticker" aria-hidden="true">🌸</span>
+          </div>
+          <p class="polaroid-caption">
+            the one picture I actually had — and honestly, it’s already prettier than half the internet.
+          </p>
+        </div>
+
+        <p class="soft-aside">
+          The maroon mehndi, the tiny details, the nail art, and even the pink lily sitting right next to it…
+          <br />it genuinely feels like art.
+        </p>
+
+        <div class="teddy-slot" data-mood="mehndi"></div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 5: HUMNAVA MERE (HER VOICE) ==================== -->
+    <section class="page" data-page="5" aria-label="Page 5: Humnava Mere">
+      <div class="page-inner">
+        <div class="scrap-card tilted-right melody-card">
+          <span class="washi washi-top-left"></span>
+          <div class="vinyl-badge" aria-hidden="true">
+            <div class="vinyl-disc">
+              <div class="vinyl-center"></div>
+            </div>
+          </div>
+
+          <p class="eyebrow">on repeat in my head</p>
+          <h2 class="hand-title-sm">When You Sang “Humnava Mere”</h2>
+
+          <blockquote class="poetic-quote">
+            “World used to have colour — flowers didn’t just bloom, they sang in shades.
+            Birds would gather on trees in my lawn and hum melodies…
+            <span>you are quite like a soothing melody in a loud world.</span>”
+          </blockquote>
+
+          <div class="audio-wave-deco" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span><span></span>
+          </div>
+
+          <p class="tiny-caption">
+            I still think about how peaceful that felt. Keep singing, Ashu.
+          </p>
+        </div>
+
+        <div class="teddy-slot" data-mood="melody"></div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 6: WHOLE PAGE OF LILIES & TULIPS ==================== -->
+    <section class="page" data-page="6" aria-label="Page 6: Lilies and Tulips for Ashu">
+      <div class="page-inner flowers-page-inner" id="flowerTapZone">
+        <p class="eyebrow">her two favorites, blooming together</p>
+        <h2 class="hand-title-sm">A Whole Page of Lilies &amp; Tulips</h2>
+
+        <div class="garden-frame" title="Tap anywhere to drop more lilies & tulips!">
+          <span class="washi washi-top-left"></span>
+          <span class="washi washi-bottom-right"></span>
+          <!-- Replace assets/lily-tulip.jpg anytime with your 2nd photo! -->
+          <img
+            src="assets/lily-tulip.jpg"
+            alt="Soft watercolor bouquet of pink-white lilies and pastel lavender tulips"
+            class="garden-img"
+          />
+          <button type="button" class="tap-bloom-hint" id="btnBloomBurst">
+            Tap anywhere to shower petals 🌷
+          </button>
+        </div>
+
+        <p class="soft-aside">
+          Because if I could hand you a bouquet right now, it would definitely be lilies and tulips wrapped in lavender paper.
+        </p>
+
+        <div class="teddy-slot" data-mood="flowers"></div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 7: BURNED PAPER BIRTHDAY WISHES LETTER ==================== -->
+    <section class="page" data-page="7" aria-label="Page 7: Birthday wishes letter">
+      <div class="page-inner">
+        <p class="eyebrow">a handwritten note from the heart</p>
+
+        <div class="burned-letter-wrap">
+          <img
+            src="assets/burned-paper.jpg"
+            alt=""
+            class="burned-paper-bg"
+            aria-hidden="true"
+          />
+          <div class="burned-letter-content">
+            <p class="letter-salutation">Dear Ashu,</p>
+            <p>
+              Happy, happy birthday. I hope today feels slow, warm, and soft —
+              the kind of day where you wake up smiling and don’t have to worry
+              about a single thing.
+            </p>
+            <p>
+              I wish you mornings as gentle as 7:41 AM, good people who never
+              make you shrink yourself, quiet peace on loud days, and every dream
+              you keep tucked safely in your heart.
+            </p>
+            <p>
+              Thank you for being someone whose texts, nakhre, voice, and endless
+              little questions genuinely make ordinary days feel lighter.
+              I’m really glad our paths crossed.
+            </p>
+            <p class="letter-signoff">
+              Wishing you the prettiest year ahead,<br />
+              <span class="sig-name">— Ghost</span>
+            </p>
+          </div>
+          <div class="letter-mini-seal" aria-hidden="true">♡</div>
+        </div>
+
+        <div class="teddy-slot" data-mood="letter"></div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 8: EXTRA LARGE TEDDY GIFT + BOUQUET & WRAPPED GIFT ==================== -->
+    <section class="page" data-page="8" aria-label="Page 8: A bouquet and wrapped gift from Ghost">
+      <div class="page-inner gift-page-inner">
+        <p class="eyebrow">a tiny gift from my side</p>
+        <h2 class="hand-title-sm">A Bouquet &amp; A Gift For You 🎁</h2>
+
+        <!-- EXTRA LARGE TEDDY BEARS: Male teddy gives bouquet + Ferrero Rocher to Female teddy -->
+        <div class="teddy-slot teddy-xl-slot" data-mood="gift"></div>
+        <p class="gift-caption">
+          a bouquet of lilies &amp; tulips + Ferrero Rocher, straight from him to you 💗
+        </p>
+
+        <!-- Two Handmade Gift Cards: Wrapped Bouquet & Interactive Wrapped Gift Box -->
+        <div class="gift-grid">
+          <!-- Card 1: Handmade Wrapped Bouquet -->
+          <article class="gift-card" id="bouquetCard">
+            <span class="washi washi-top-left gift-washi"></span>
+            <div class="gift-art-wrap">
+              <svg class="bouquet-svg" viewBox="0 0 180 170" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Wrapped bouquet of pink lilies and lavender tulips">
+                <!-- Soft aura circle -->
+                <circle cx="90" cy="82" r="64" fill="#f4ecff" />
+                <!-- Back kraft wrapping paper -->
+                <path d="M36 74 L90 158 L144 74 L118 46 L62 46 Z" fill="#e7d6fa" stroke="#9674b8" stroke-width="2" stroke-linejoin="round" />
+                <path d="M46 72 L90 154 L134 72 L112 52 L68 52 Z" fill="#fffaf3" stroke="#bfa0e3" stroke-width="1.4" />
+                <!-- Greenery & eucalyptus sprigs -->
+                <path d="M72 86 C48 64, 38 42, 46 28" stroke="#6c9a71" stroke-width="2.2" fill="none" stroke-linecap="round" />
+                <ellipse cx="44" cy="44" rx="7" ry="4" transform="rotate(-35 44 44)" fill="#98c49c" stroke="#5c8760" stroke-width="1" />
+                <ellipse cx="52" cy="58" rx="8" ry="4.2" transform="rotate(-20 52 58)" fill="#89b88e" stroke="#5c8760" stroke-width="1" />
+                <path d="M108 86 C132 64, 142 42, 134 28" stroke="#6c9a71" stroke-width="2.2" fill="none" stroke-linecap="round" />
+                <ellipse cx="136" cy="44" rx="7" ry="4" transform="rotate(35 136 44)" fill="#98c49c" stroke="#5c8760" stroke-width="1" />
+                <ellipse cx="128" cy="58" rx="8" ry="4.2" transform="rotate(20 128 58)" fill="#89b88e" stroke="#5c8760" stroke-width="1" />
+                <!-- Back Lavender Tulip -->
+                <g transform="translate(64, 52) rotate(-18)">
+                  <path d="M0 18 L0 48" stroke="#6c9a71" stroke-width="3" />
+                  <path d="M0 18 C-16 14, -18 -12, -9 -22 C-3 -14, 0 -10, 0 -4 C0 -10, 3 -14, 9 -22 C18 -12, 16 14, 0 18Z" fill="#c79cf2" stroke="#7d56a8" stroke-width="1.5" />
+                  <path d="M-8 -18 C-3 -8, 0 -12, 0 -24 C2 -12, 5 -8, 8 -18 C5 -4, -5 -4, -8 -18Z" fill="#efe2fd" stroke="#7d56a8" stroke-width="1.2" />
+                </g>
+                <!-- Back Pink Tulip -->
+                <g transform="translate(116, 52) rotate(18)">
+                  <path d="M0 18 L0 48" stroke="#6c9a71" stroke-width="3" />
+                  <path d="M0 18 C-16 14, -18 -12, -9 -22 C-3 -14, 0 -10, 0 -4 C0 -10, 3 -14, 9 -22 C18 -12, 16 14, 0 18Z" fill="#f7a8c9" stroke="#ad587d" stroke-width="1.5" />
+                  <path d="M-8 -18 C-3 -8, 0 -12, 0 -24 C2 -12, 5 -8, 8 -18 C5 -4, -5 -4, -8 -18Z" fill="#ffecf3" stroke="#ad587d" stroke-width="1.2" />
+                </g>
+                <!-- Center Cream-Lavender Tulip -->
+                <g transform="translate(90, 38)">
+                  <path d="M0 20 L0 64" stroke="#6c9a71" stroke-width="3.2" />
+                  <path d="M0 18 C-15 14, -17 -12, -8 -22 C-3 -14, 0 -10, 0 -4 C0 -10, 3 -14, 8 -22 C17 -12, 15 14, 0 18Z" fill="#e2c2fc" stroke="#8058a8" stroke-width="1.5" />
+                  <path d="M-7 -18 C-2 -8, 0 -12, 0 -24 C2 -12, 4 -8, 7 -18 C4 -4, -4 -4, -7 -18Z" fill="#fffaf5" stroke="#8058a8" stroke-width="1.2" />
+                </g>
+                <!-- Left Stargazer Lily -->
+                <g transform="translate(68, 76) rotate(-14)">
+                  <path d="M0 0 C-10 -18, -28 -20, -24 -4 C-20 6, -8 4, 0 0Z" fill="#ffd6e7" stroke="#b5658e" stroke-width="1.3" />
+                  <path d="M0 0 C10 -18, 28 -20, 24 -4 C20 6, 8 4, 0 0Z" fill="#ffe8f1" stroke="#b5658e" stroke-width="1.3" />
+                  <path d="M0 0 C-16 2, -22 20, -8 24 C0 26, 4 12, 0 0Z" fill="#fff3f8" stroke="#b5658e" stroke-width="1.3" />
+                  <path d="M0 0 C16 2, 22 20, 8 24 C0 26, -4 12, 0 0Z" fill="#ffd6e7" stroke="#b5658e" stroke-width="1.3" />
+                  <path d="M0 0 C-6 -20, 6 -20, 0 -26 C-6 -20, 6 -20, 0 0Z" fill="#fff8fb" stroke="#b5658e" stroke-width="1.3" />
+                  <circle cx="0" cy="-1" r="2.8" fill="#e59e36" />
+                  <circle cx="-4" cy="-9" r="1.6" fill="#c95b3c" />
+                  <circle cx="4" cy="-9" r="1.6" fill="#c95b3c" />
+                </g>
+                <!-- Right Stargazer Lily -->
+                <g transform="translate(112, 78) rotate(14)">
+                  <path d="M0 0 C-10 -18, -28 -20, -24 -4 C-20 6, -8 4, 0 0Z" fill="#ffe8f1" stroke="#b5658e" stroke-width="1.3" />
+                  <path d="M0 0 C10 -18, 28 -20, 24 -4 C20 6, 8 4, 0 0Z" fill="#ffd6e7" stroke="#b5658e" stroke-width="1.3" />
+                  <path d="M0 0 C-16 2, -22 20, -8 24 C0 26, 4 12, 0 0Z" fill="#ffd6e7" stroke="#b5658e" stroke-width="1.3" />
+                  <path d="M0 0 C16 2, 22 20, 8 24 C0 26, -4 12, 0 0Z" fill="#fff3f8" stroke="#b5658e" stroke-width="1.3" />
+                  <path d="M0 0 C-6 -20, 6 -20, 0 -26 C-6 -20, 6 -20, 0 0Z" fill="#fff8fb" stroke="#b5658e" stroke-width="1.3" />
+                  <circle cx="0" cy="-1" r="2.8" fill="#e59e36" />
+                  <circle cx="-4" cy="-9" r="1.6" fill="#c95b3c" />
+                  <circle cx="4" cy="-9" r="1.6" fill="#c95b3c" />
+                </g>
+                <!-- Front wrapped paper cone -->
+                <path d="M46 84 L90 158 L134 84 Q90 98 46 84 Z" fill="#dfc4f7" stroke="#8f6ab5" stroke-width="2" stroke-linejoin="round" />
+                <path d="M52 88 L90 154 L112 96" fill="none" stroke="#fff" stroke-width="2" opacity="0.65" />
+                <!-- Satin lavender ribbon bow -->
+                <g transform="translate(90, 118)">
+                  <path d="M0 0 C-22 -14, -24 14, 0 4 C24 14, 22 -14, 0 0Z" fill="#a272e0" stroke="#68419c" stroke-width="1.6" />
+                  <path d="M-3 4 L-15 24 M3 4 L15 24" stroke="#a272e0" stroke-width="4" stroke-linecap="round" />
+                  <circle cx="0" cy="1" r="5" fill="#d9b8fc" stroke="#68419c" stroke-width="1.4" />
+                </g>
+              </svg>
+            </div>
+            <h3 class="gift-card-title">Lilies &amp; Tulips Bouquet</h3>
+            <p class="gift-card-note" id="bouquetNote">
+              Your favorites, wrapped in lavender paper so they never fade.
+            </p>
+            <button type="button" class="btn-mini gift-btn" id="btnBouquetBurst">
+              Shower Petals 🌷
+            </button>
+          </article>
+
+          <!-- Card 2: Interactive Wrapped Gift Box -->
+          <article class="gift-card" id="giftBoxCard">
+            <span class="washi washi-top-right gift-washi"></span>
+            <div class="gift-art-wrap">
+              <svg class="giftbox-svg" id="giftBoxSvg" viewBox="0 0 180 170" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Lavender wrapped gift box with satin ribbon bow and golden Ferrero Rocher">
+                <circle cx="90" cy="90" r="64" fill="#fff1f7" />
+                <!-- Surprise hearts rising when unwrapped -->
+                <g class="gift-surprise-hearts">
+                  <text x="58" y="66" font-size="16">💗</text>
+                  <text x="84" y="50" font-size="19">✨</text>
+                  <text x="110" y="68" font-size="15">💜</text>
+                </g>
+                <!-- Soft shadow -->
+                <ellipse cx="90" cy="146" rx="54" ry="8" fill="#5e437f" opacity="0.14" />
+                <!-- Gift box base -->
+                <g class="gift-base">
+                  <rect x="40" y="76" width="100" height="68" rx="7" fill="#d9bdfa" stroke="#7d56a8" stroke-width="2.2" />
+                  <!-- Tiny gold stars on wrapping paper -->
+                  <text x="51" y="99" font-size="9" fill="#e6a938">✦</text>
+                  <text x="119" y="102" font-size="9" fill="#e6a938">✦</text>
+                  <text x="56" y="129" font-size="8" fill="#fff">✧</text>
+                  <text x="116" y="131" font-size="8" fill="#fff">✧</text>
+                  <!-- Vertical satin ribbon -->
+                  <rect x="81" y="76" width="18" height="68" fill="#f5a5c7" stroke="#b85b86" stroke-width="1.6" />
+                  <!-- Horizontal satin ribbon -->
+                  <rect x="40" y="104" width="100" height="14" fill="#f5a5c7" stroke="#b85b86" stroke-width="1.4" opacity="0.9" />
+                </g>
+                <!-- Animated Lid + Bow -->
+                <g class="gift-lid">
+                  <rect x="33" y="58" width="114" height="22" rx="6" fill="#e6d2fc" stroke="#7d56a8" stroke-width="2.2" />
+                  <rect x="81" y="58" width="18" height="22" fill="#f7b3d0" stroke="#b85b86" stroke-width="1.6" />
+                  <!-- Big plush bow -->
+                  <path d="M90 58 C66 28, 42 48, 70 58 Z" fill="#f7a8c9" stroke="#b0557f" stroke-width="1.8" />
+                  <path d="M90 58 C114 28, 138 48, 110 58 Z" fill="#f7a8c9" stroke="#b0557f" stroke-width="1.8" />
+                  <ellipse cx="90" cy="57" rx="10" ry="7" fill="#ffd966" stroke="#b8841e" stroke-width="1.5" />
+                </g>
+                <!-- Two tiny golden Ferrero Rocher truffles tucked at base -->
+                <g transform="translate(36, 136)">
+                  <ellipse cx="0" cy="5" rx="8.5" ry="4.5" fill="#5b341c" />
+                  <circle cx="0" cy="0" r="8" fill="#eab83e" stroke="#9e6c14" stroke-width="1.2" />
+                  <circle cx="-2.4" cy="-2.4" r="2.6" fill="#fff5b8" opacity="0.8" />
+                  <rect x="-5" y="-10" width="10" height="3.8" rx="1.4" fill="#fffdf6" stroke="#b89858" stroke-width="0.7" />
+                </g>
+                <g transform="translate(144, 136)">
+                  <ellipse cx="0" cy="5" rx="8.5" ry="4.5" fill="#5b341c" />
+                  <circle cx="0" cy="0" r="8" fill="#eab83e" stroke="#9e6c14" stroke-width="1.2" />
+                  <circle cx="-2.4" cy="-2.4" r="2.6" fill="#fff5b8" opacity="0.8" />
+                  <rect x="-5" y="-10" width="10" height="3.8" rx="1.4" fill="#fffdf6" stroke="#b89858" stroke-width="0.7" />
+                </g>
+              </svg>
+            </div>
+            <h3 class="gift-card-title">A Wrapped Gift For You</h3>
+            <p class="gift-card-note" id="giftNote">
+              Tied with a ribbon &amp; two Ferrero Rocher tucked beside it.
+            </p>
+            <button type="button" class="btn-mini gift-btn" id="btnUnwrapGift">
+              Tap to Unwrap 🎀
+            </button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 9: MAKE A WISH ==================== -->
+    <section class="page page-wish" data-page="9" aria-label="Page 9: Make a wish Ashu">
+      <div class="page-inner">
+        <div class="starry-backdrop" aria-hidden="true">
+          <span class="twinkle t1">✦</span>
+          <span class="twinkle t2">✧</span>
+          <span class="twinkle t3">✦</span>
+          <span class="twinkle t4">·</span>
+          <span class="twinkle t5">✧</span>
+          <span class="twinkle t6">✦</span>
+        </div>
+
+        <p class="eyebrow wish-eyebrow">close your eyes for a second…</p>
+        <h2 class="hand-title wish-title">Make a Wish, Ashu</h2>
+
+        <div class="wish-card">
+          <div class="cake-doodle" aria-hidden="true">
+            <span class="candle-flame"></span>
+            <span class="cake-emoji">🎂</span>
+          </div>
+
+          <label for="wishInput" class="wish-prompt">
+            Type whatever your heart quietly wishes for today.<br />
+            <small>(It stays private — just between you &amp; the sky.)</small>
+          </label>
+          <textarea
+            id="wishInput"
+            class="wish-input"
+            rows="3"
+            placeholder="Write your birthday wish here, Ashu…"
+          ></textarea>
+
+          <button type="button" class="btn-hand btn-primary btn-wish" id="btnSendWish">
+            Send My Wish to the Sky 🪔
+          </button>
+        </div>
+
+        <!-- Floating Lantern that rises on wish submission -->
+        <div class="lantern-release" id="lanternRelease" hidden aria-hidden="true">
+          <div class="lantern-body">
+            <span class="lantern-glow"></span>
+            <span class="lantern-label" id="lanternText">Ashu’s Wish</span>
+          </div>
+        </div>
+
+        <div class="teddy-slot" data-mood="wish"></div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 10: LORD KRISHNA JI BLESSING & FINAL SIGNATURE ==================== -->
+    <section class="page page-blessing" data-page="10" aria-label="Page 10: Lord Krishna Ji Blessing">
+      <div class="page-inner blessing-inner">
+        <div class="krishna-frame">
+          <div class="divine-aura" aria-hidden="true"></div>
+          <img
+            src="assets/krishna-ji.jpg"
+            alt="Serene watercolor painting of Lord Krishna Ji playing his bansuri"
+            class="krishna-img"
+          />
+        </div>
+
+        <div class="blessing-text-card">
+          <p class="krishna-quote">
+            “All your wishes will come true, Aashu.<br />
+            <span>Ghost is there for you.</span>”
+          </p>
+          <p class="wish-kept-note" id="wishKeptNote">
+            Your wish is safe in the stars, blessed with peace and grace. 🪈✨
+          </p>
+        </div>
+
+        <div class="teddy-slot" data-mood="blessing"></div>
+
+        <footer class="final-signature">
+          <p class="sig-line">FROM YOUR ONLY GHOST, ONLY FOR YOU.</p>
+          <div class="final-actions">
+            <button type="button" class="btn-mini" id="btnMoreFlowers">
+              Shower Lilies &amp; Tulips 🌷
+            </button>
+            <button type="button" class="btn-mini" id="btnReplay">
+              Replay from 7:41 AM 💌
+            </button>
+          </div>
+        </footer>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Handmade Prev / Next Navigation Footer -->
+  <nav class="page-nav" id="pageNav" aria-label="Page navigation">
+    <button type="button" class="nav-arrow" id="btnPrev" aria-label="Previous page">
+      ← Back
+    </button>
+    <div class="nav-dots" id="navDots" aria-hidden="true"></div>
+    <button type="button" class="nav-arrow nav-next" id="btnNext" aria-label="Next page">
+      Next →
+    </button>
+  </nav>
+
+  <script src="js/teddies.js"></script>
+  <script src="js/flowers.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
